@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_class_join",
+  "source_file": "CIGSample.sas",
+  "source_blob_sha": "ec00fa85e365ee34bebfeeec550b6ba518656a06",
+  "source_commit": "14c25fa9acb3d7f60a667c908e16338ad9e33344",
+  "notes": "data prep, inner join and PROC CONTENTS from the first section; sashelp.class/classfit replaced by the repo CSVs inlined in autoexec"
+}
