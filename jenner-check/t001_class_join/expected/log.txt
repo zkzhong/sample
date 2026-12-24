@@ -1,0 +1,120 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* contents of "data for SAS/CLASS.csv" inlined, standing in for sashelp.class */
+4          data work.class;
+5          	infile datalines dsd;
+6          	length Name $8 Sex $1;
+7          	input Name $ Sex $ Age Height Weight;
+8          datalines;
+28         ;
+29         run;
+
+NOTE: The data set WORK.CLASS has 19 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30
+31         /* contents of "data for SAS/CLASSFIT.csv" inlined, standing in for sashelp.classfit */
+32         data work.classfit;
+33         	infile datalines dsd;
+34         	length Name $8 Sex $1;
+35         	input Name $ Sex $ Age Height Weight predict lowermean uppermean lower upper;
+36         datalines;
+56         ;
+57         run;
+
+NOTE: The data set WORK.CLASSFIT has 19 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+58
+59         data myclass;
+60         	set work.class;
+61         	where age >=15;
+62         	keep name age height weight;
+63         run;
+
+NOTE: There were 5 observations read from the data set WORK.CLASS.
+      WHERE age>=15;
+NOTE: The data set WORK.MYCLASS has 5 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+64
+65         *add new columns   simple arithmetic operations     unnessasary macro var;
+66
+67         data myclass;
+68         	set work.myclass;
+69         	format height 4.1 weight 3.;
+70         	%let h=height;
+71         	whratio=weight/'&h';
+72         	indicator='1';
+73         	format whratio 3.1;
+74         run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      71:17
+NOTE: Invalid numeric data, '&h' , at line 71 column 17.
+Name=Janet Age=15 Height=62.5 Weight=113 whratio=. indicator=1 _ERROR_=1 _N_=1
+NOTE: Invalid numeric data, '&h' , at line 71 column 17.
+Name=Mary Age=15 Height=66.5 Weight=112 whratio=. indicator=1 _ERROR_=1 _N_=2
+NOTE: Invalid numeric data, '&h' , at line 71 column 17.
+Name=Philip Age=16 Height=72.0 Weight=150 whratio=. indicator=1 _ERROR_=1 _N_=3
+NOTE: Invalid numeric data, '&h' , at line 71 column 17.
+Name=Ronald Age=15 Height=67.0 Weight=133 whratio=. indicator=1 _ERROR_=1 _N_=4
+NOTE: Invalid numeric data, '&h' , at line 71 column 17.
+Name=William Age=15 Height=66.5 Weight=112 whratio=. indicator=1 _ERROR_=1 _N_=5
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      5 at 71:16
+
+NOTE: There were 5 observations read from the data set WORK.MYCLASS.
+NOTE: The data set WORK.MYCLASS has 5 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+75
+76         *inner join;
+77
+78         data myclassforjoining;
+79         	set work.classfit;
+80         run;
+
+NOTE: There were 19 observations read from the data set WORK.CLASSFIT.
+NOTE: The data set WORK.MYCLASSFORJOINING has 19 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+81
+82         proc sql;
+83         	create table joinedtable as select * from myclass, myclassforjoining where
+84         		myclass.name=myclassforjoining.name order by name DESC;
+WARNING: Variable name already exists on file WORK.JOINEDTABLE.
+WARNING: Variable age already exists on file WORK.JOINEDTABLE.
+WARNING: Variable height already exists on file WORK.JOINEDTABLE.
+WARNING: Variable weight already exists on file WORK.JOINEDTABLE.
+NOTE: Table WORK.JOINEDTABLE created, with 5 rows and 12 columns.
+85         	run;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+86
+87         proc contents data=work.joinedtable;
+88         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_bodyfat_corr_reg",
+  "source_file": "CIGSample.sas",
+  "source_blob_sha": "ec00fa85e365ee34bebfeeec550b6ba518656a06",
+  "source_commit": "14c25fa9acb3d7f60a667c908e16338ad9e33344",
+  "notes": "PROC CORR scatter plots and PROC REG; work.BodyFat2 (a .sas7bdat) replaced by 40 simulated rows with the same variable names"
+}

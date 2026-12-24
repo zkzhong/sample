@@ -1,0 +1,78 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* small stand-in for work.BodyFat2 (same variable names as the original) */
+4          data work.BodyFat2;
+5          	call streaminit(11);
+6          	do Case=1 to 40;
+7          		Age=round(25+rand('uniform')*40);
+8          		Weight=round(130+rand('uniform')*90,0.1);
+9          		Height=round(62+rand('uniform')*12,0.1);
+10         		Neck=round(32+Weight/20+rand('normal'),0.1);
+11         		Chest=round(85+Weight/5+rand('normal')*2,0.1);
+12         		Abdomen=round(70+Weight/4+rand('normal')*3,0.1);
+13         		Hip=round(85+Weight/6+rand('normal')*2,0.1);
+14         		Thigh=round(50+Weight/10+rand('normal')*2,0.1);
+15         		Knee=round(33+Weight/30+rand('normal'),0.1);
+16         		Ankle=round(20+Weight/60+rand('normal'),0.1);
+17         		Biceps=round(27+Weight/30+rand('normal'),0.1);
+18         		Forearm=round(25+Weight/50+rand('normal'),0.1);
+19         		Wrist=round(16+Weight/80+rand('normal')*0.5,0.1);
+20         		PctBodyFat2=round(-20+Weight/6+Abdomen/4+rand('normal')*2,0.1);
+21         		output;
+22         	end;
+23         run;
+
+NOTE: The data set WORK.BODYFAT2 has 40 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+24
+25         %let interval=Age Weight Height Neck Chest Abdomen Hip
+26                       Thigh Knee Ankle Biceps Forearm Wrist;
+27         ods graphics / reset=all imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+28
+29         proc corr data=work.BodyFat2 plots(only)=scatter(nvar=all ellipse=none);
+30         	var &interval;
+31         	with PctBodyFat2;
+32         	id Case;
+33         	title "Correlations and Scatter Plots";
+34         run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.42 seconds
+      cpu time            0.42 seconds
+      
+
+35
+36         %let interval=Biceps Forearm Wrist;
+37         ods graphics / reset=all imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+38         ods select scatterplot;
+39
+40         proc corr data=work.BodyFat2 plots(only)=scatter(nvar=all ellipse=none);
+41         	var &interval;
+42         	with PctBodyFat2;
+43         	id Case;
+44         	title "Correlations and Scatter Plots";
+45         run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.12 seconds
+      cpu time            0.12 seconds
+      
+
+46
+47         proc reg data=work.bodyfat2;
+48         	model PctBodyFat2=weight;
+49         	run;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

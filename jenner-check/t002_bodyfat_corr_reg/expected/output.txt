@@ -1,0 +1,72 @@
+                                             Correlations and Scatter Plots      16:47 Thursday, December 24, 2026     1
+
+                                                   The CORR Procedure
+
+  1  With Variables:  PctBodyFat2
+ 13       Variables:  Age      Weight   Height   Neck     Chest    Abdomen  Hip      Thigh    Knee     Ankle    Biceps
+                      Forearm  Wrist
+
+
+                                                   Simple Statistics
+
+                   Variable            N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                   PctBodyFat2        40    36.97000     5.47138        1479    24.10000    48.90000
+                   Age                40    47.22500    11.31708        1889    26.00000    65.00000
+                   Weight             40   172.56000    23.33301        6902   131.50000   216.30000
+                   Height             40    67.02250     3.75435        2681    62.00000    73.80000
+                   Neck               40    40.59000     1.48476        1624    37.60000    43.70000
+                   Chest              40   119.74000     5.02266        4790   111.40000   129.10000
+                   Abdomen            40   113.56500     6.31894        4543    98.50000   123.80000
+                   Hip                40   113.86000     4.44648        4554   105.10000   122.00000
+                   Thigh              40    67.52750     3.38852        2701    62.40000    77.10000
+                   Knee               40    38.66250     1.30142        1547    35.70000    41.40000
+                   Ankle              40    22.97750     1.01791   919.10000    19.90000    24.90000
+                   Biceps             40    32.82000     1.45182        1313    29.00000    36.50000
+                   Forearm            40    28.46000     0.97028        1138    26.30000    30.40000
+                   Wrist              40    18.07250     0.56929   722.90000    16.70000    19.10000
+
+
+                                       Pearson Correlation Coefficients, N = 40
+                                              Prob > |r| under H0: Rho=0
+
+                           Age        Weight        Height          Neck         Chest       Abdomen           Hip
+
+     PctBodyFat2      -0.04171       0.89897      -0.20829       0.71888       0.86358       0.82326       0.80013
+                        0.7983        <.0001        0.1971        <.0001        <.0001        <.0001        <.0001
+
+
+                                Thigh          Knee         Ankle        Biceps       Forearm         Wrist
+
+            PctBodyFat2       0.60459       0.53156       0.35097       0.46832       0.43330       0.52451
+                               <.0001        0.0004        0.0264        0.0023        0.0052        0.0005
+                                             Correlations and Scatter Plots      16:47 Thursday, December 24, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                            Dependent Variable: PctBodyFat2                                             
+
+                                         Number of Observations Read        40
+                                         Number of Observations Used        40
+
+                                                  Analysis of Variance                        
+
+                                                       Sum of      Mean
+                          Source                 DF     Squares     Square   F Value    Pr > F
+                          ---------------  --------  ----------  ---------  --------  --------
+                          Model                   1   943.51197  943.51197    160.07    <.0001
+                          Error                  38   223.99203    5.89453                    
+                          Corrected Total        39  1167.50400                               
+
+                               Root MSE             2.42786    R-Square            0.8081
+                               Dependent Mean      36.97000    Adj R-Sq            0.8031
+                               Coeff Var            6.56712
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1    0.59434   2.90067      0.20    0.8387
+                              Weight            1    0.21080   0.01666     12.65    <.0001
+

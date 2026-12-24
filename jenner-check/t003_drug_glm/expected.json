@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-24T16:47:33.470900Z",
+  "_captured_run_id": "r_5b97abd59e3e44b49f92c3f3e8f52015",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.DRUG has 48 observations and 3 variables.",
+    "NOTE: PROCEDURE GLM used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

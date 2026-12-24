@@ -1,0 +1,56 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* small stand-in for work.drug (same variable names as the original) */
+4          data work.drug;
+5          	call streaminit(5);
+6          	do DrugDose=1 to 4;
+7          		do Disease=1 to 3;
+8          			do rep=1 to 4;
+9          				BloodP=round(120-3*DrugDose+(Disease=2)*DrugDose*2+rand('normal')*4,0.1);
+10         				output;
+11         			end;
+12         		end;
+13         	end;
+14         	drop rep;
+15         run;
+
+NOTE: The data set WORK.DRUG has 48 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16
+17         	*2-WAY ANOVA with cross-effect;
+18         	ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+19
+20         proc glm data=work.drug plots(only)=intplot;
+21         	class DrugDose Disease;
+22         	model BloodP=DrugDose|Disease;
+23         	lsmeans DrugDose*Disease;
+24         	run;
+25         quit;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26
+27         ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+28
+29         proc glm data=work.drug plots(only)=intplot;
+30         	class DrugDose Disease;
+31         	model BloodP=DrugDose|Disease;
+32         	lsmeans DrugDose*Disease / diff slice=Disease;
+33
+34         	/* Does this disease has a cross effect at all? */
+35         	run;
+36         quit;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

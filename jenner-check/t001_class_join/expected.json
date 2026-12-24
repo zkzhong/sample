@@ -1,0 +1,25 @@
+{
+  "_captured_at": "2026-12-24T16:47:33.468990Z",
+  "_captured_run_id": "r_ab0a7cac01044c5f9e1251fa156272eb",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.CLASS has 19 observations and 5 variables.",
+    "NOTE: The data set WORK.CLASSFIT has 19 observations and 10 variables.",
+    "NOTE: The data set WORK.MYCLASS has 5 observations and 4 variables.",
+    "NOTE: The data set WORK.MYCLASS has 5 observations and 6 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "Variable name already exists on file WORK.JOINEDTABLE.",
+      "Variable age already exists on file WORK.JOINEDTABLE.",
+      "Variable height already exists on file WORK.JOINEDTABLE.",
+      "Variable weight already exists on file WORK.JOINEDTABLE."
+    ]
+  }
+}
